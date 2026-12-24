@@ -1,0 +1,1 @@
+var e=class extends Error{constructor(e){super(e),this.name=`UserError`}};function t(t,n){return t instanceof e?t.message:n}export{t as n,e as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./usePhoto-BZJ8hKp3.js";import{zt as t}from"./gameStore-DaTdCa62.js";var n=t();function r({capture:t,size:r,alt:i=``,className:a}){let o=e(t.photoId,r)??t.legacyPhoto??void 0;return(0,n.jsx)(`img`,{src:o,alt:i,className:a,decoding:`async`,"data-loading":o?void 0:``})}export{r as t};
