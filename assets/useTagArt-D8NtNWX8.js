@@ -1,1 +1,0 @@
-import{n as e}from"./gameStore-CnXvJ_x6.js";import{t}from"./usePhoto-DJ53LnkM.js";function n(){let n=e(e=>e.tagArt),r=t(n?.id,`thumb`);return n&&r?{url:r,wall:n.wall}:null}export{n as t};
