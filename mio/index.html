@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Privado</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#1d1d1d;color:#fff;font:18px system-ui;text-align:center}</style></head>
+<body><p id="t">Cargando…</p><script>
+(async () => {
+  const say = (t) => { document.getElementById('t').textContent = t; }, KEEP = 'spraydex-mia-clave';
+  const given = location.hash.slice(1), code = given || localStorage.getItem(KEEP);
+  if (!code) return say('Esto es privado.');
+  let bin;
+  try { const r = await fetch('app.bin', { cache: 'no-cache' }); if (!r.ok) throw 0; bin = await r.arrayBuffer(); } catch { return say('No hay conexión. Prueba otra vez.'); }
+  try {
+    const raw = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bin.slice(0, 12) }, key, bin.slice(12));
+    const html = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    localStorage.setItem(KEEP, code);
+    history.replaceState(null, '', location.pathname);
+    document.open(); document.write(html); document.close();
+  } catch { say('Esto es privado.'); }
+})();
+</script></body></html>
