@@ -1,1 +1,0 @@
-import{wn as e,xn as t}from"./gameStore-Cffn1Yyb.js";var n=e(t(),1);function r(e,t){(0,n.useEffect)(()=>{if(!e)return;let n=e=>{e.key!==`Escape`||document.querySelector(`.phone__screen [role="dialog"]`)||(e.stopImmediatePropagation(),t())};return window.addEventListener(`keydown`,n,!0),()=>window.removeEventListener(`keydown`,n,!0)},[e,t])}export{r as t};
