@@ -1,0 +1,1 @@
+import{bn as e}from"./gameStore-BmyKpHIy.js";import"./useNow-fp_TvtC_.js";e();
