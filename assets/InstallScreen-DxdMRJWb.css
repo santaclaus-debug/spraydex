@@ -1,0 +1,1 @@
+.install{z-index:38}.install__text{font-size:var(--fs-5);margin:0;line-height:1.4}.install__steps{gap:var(--sp-3);margin:0;padding:0;list-style:none;display:grid}.install__steps li{gap:var(--sp-3);font-size:var(--fs-5);grid-template-columns:auto 1fr;align-items:center;line-height:1.35;display:grid}.install__ico{place-items:center;width:44px;height:44px;display:grid}
