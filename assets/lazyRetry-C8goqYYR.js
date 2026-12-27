@@ -1,0 +1,1 @@
+import{Mn as e,kn as t}from"./gameStore-DUgyjtyo.js";var n=e(t(),1),r=[600,2e3];async function i(e,t=r){for(let n of t)try{return await e()}catch{await new Promise(e=>setTimeout(e,n))}return e()}var a=e=>(0,n.lazy)(()=>i(e)),o=e=>/dynamically imported module|importing a module script failed|unable to preload css/i.test(e.message);export{a as n,i as r,o as t};
